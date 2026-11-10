@@ -9,8 +9,8 @@ export default class Player extends Entity {
   constructor(x, y) {
     super(x, y);
     this.color = 'blue';
-    this.speed = 2;
-    this.jumpPower = -12;
+    this.speed = 2.5;
+    this.jumpPower = -14;
     this.friction = 0.85;
     
     // Es importante definir el ancho y alto real de tu personaje para el canvas

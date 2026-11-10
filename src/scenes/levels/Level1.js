@@ -3,30 +3,36 @@ import Scene from '../../core/Scene.js';
 import Player from '../../entities/player/Player.js';
 import Monster from "../../entities/enemies/Monster.js";
 import { Tilemap } from '../../world/Tilemap.js';
-import { level1Data } from '../../world/maps/level1Data.js';
 import { assets } from '../../graphics/AssetManager.js';
 import DeadzoneCamera from '../../graphics/camera/DeadzoneCamera.js';
 
 export default class Level1 extends Scene {
   constructor() {
-    super("#87CEEB");
+    super("#666"); // Llama al constructor de Scene
     
-    // Declaración explícita de propiedades para legibilidad y optimización (V8 Engine)
     this.player = null;
     this.monster = null;
+    this.mapData = null; // Propiedad para guardar el JSON temporalmente
   }
 
   async preload() {
+    // 1. Cargar assets de entidades
     await assets.queueImage('player_sheet', './src/entities/player/sprites/frodo_sprite_sheet.png');
     await assets.loadAll();
+
+    // 2. Descargar el JSON del mapa exportado
+    // Ajusta la ruta a donde guardaste tu archivo JSON
+    const response = await fetch('./src/scenes/levels/level_1_export.json');
+    this.mapData = await response.json();
   }
 
   async create() {
-    // 1. Crear el mundo
-    this.tilemap = new Tilemap(level1Data);
+    // 1. Crear el mundo instanciando el Tilemap vacío y cargando su data
+    this.tilemap = new Tilemap();
+    await this.tilemap.load(this.mapData); // Esto descarga las imágenes de los tilesheets
 
     // 2. Instanciar entidades
-    this.player = new Player(100, 100);
+    this.player = new Player(0, 0);
     // this.monster = new Monster(400, 100);
 
     // 3. Agregarlas al ciclo de la escena
@@ -34,8 +40,9 @@ export default class Level1 extends Scene {
     // this.addEntity(this.monster);
 
     // 4. Crear y configurar la cámara
-    const mapPixelWidth = level1Data.width * level1Data.tileSize;
-    const mapPixelHeight = level1Data.height * level1Data.tileSize;
+    // Ahora sacamos las dimensiones directamente de la instancia del tilemap cargado
+    const mapPixelWidth = this.tilemap.width * this.tilemap.tileSize;
+    const mapPixelHeight = this.tilemap.height * this.tilemap.tileSize;
     const camera = new DeadzoneCamera(mapPixelWidth, mapPixelHeight);
     
     // Delegamos la cámara a la clase padre Scene
