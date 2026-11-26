@@ -81,8 +81,8 @@ export default class Player extends Entity {
       this.height,
       this.isFacingRight
     );
-    // if (this.collisionBox) {
-    //   this.collisionBox.drawDebug(ctx);
-    // }
+    if (this.collisionBox) {
+      this.collisionBox.drawDebug(ctx);
+    }
   }
 }

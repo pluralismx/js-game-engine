@@ -1,5 +1,5 @@
 import { GAME_CONFIG } from "./config.js";
-import Level1 from "../scenes/levels/Level1.js";
+import Level1 from "../scenes/levels/Level2.js";
 import InputHandler from "../input/InputHandler.js";
 import InputMapper from "../input/InputMapper.js";
 
